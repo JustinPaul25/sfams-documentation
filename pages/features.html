@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Features • SFAMS Documentation</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="title-wrap">
+                <h1>SFAMS Documentation</h1>
+                <p>School Finance and Academic Management System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">Home</a>
+                <a href="overview.html">Overview</a>
+                <a href="architecture.html">Architecture</a>
+                <a class="active" href="features.html">Features</a>
+                <a href="roles-permissions.html">Roles</a>
+                <a href="ux-checklist.html">UX Checklist</a>
+                <a href="testing.html">Testing</a>
+                <a href="deployment.html">Deployment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Public + Enrollment Features</h2>
+            <ul class="list">
+                <li>Landing page with branding and feature highlights.</li>
+                <li>Online enrollment submission flow with field validation.</li>
+                <li>Document upload support during enrollment process.</li>
+                <li>Enrollment thank-you and post-submit state handling.</li>
+                <li>Enrollment request throttling and challenge endpoint support.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Admin Panel Features</h2>
+            <h3>Dashboard</h3>
+            <ul class="list">
+                <li>Overview statistics (students, enrollment, finance indicators).</li>
+                <li>Enrollment-by-grade chart visualization.</li>
+                <li>Revenue time-series chart visualization.</li>
+                <li>Recent activity visibility based on role permissions.</li>
+            </ul>
+
+            <h3>Core Resources</h3>
+            <ul class="list">
+                <li>Students management with related enrollments, grades, payments, and documents.</li>
+                <li>Enrollment applications review and status transition actions.</li>
+                <li>Academic resources: grade levels, sections, subjects, grades.</li>
+                <li>Finance resources: payments and payment utilities.</li>
+                <li>Audit resources: activity logs and detailed event metadata.</li>
+            </ul>
+
+            <h3>Advanced Actions</h3>
+            <ul class="list">
+                <li>Export actions for students, grades, and payments.</li>
+                <li>Report card generation workflows (single and bulk contexts).</li>
+                <li>Payment receipt/OR generation.</li>
+                <li>Grade import via file upload and queued processing.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Student Portal Features</h2>
+            <ul class="list">
+                <li>Role-protected student login and portal dashboard.</li>
+                <li>Profile viewing and update capabilities.</li>
+                <li>Grades listing and report card download flow.</li>
+                <li>Payment history viewing and receipt access.</li>
+                <li>Documents and requirement upload tracking.</li>
+                <li>Notifications listing and read-state updates.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Cross-Cutting Features</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Implemented Capability</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Authorization</td>
+                        <td>Role and permission-based access control with policy enforcement.</td>
+                    </tr>
+                    <tr>
+                        <td>Branch Scoping</td>
+                        <td>Branch manager sees scoped datasets and filtered navigation.</td>
+                    </tr>
+                    <tr>
+                        <td>Notifications</td>
+                        <td>Event-driven notifications for enrollment/payment/report-card milestones.</td>
+                    </tr>
+                    <tr>
+                        <td>Background Jobs</td>
+                        <td>Queue-backed generation and import workflows for heavy tasks.</td>
+                    </tr>
+                    <tr>
+                        <td>Auditing</td>
+                        <td>Read-only activity logs for operational visibility and traceability.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        SFAMS Documentation Website • Features
+    </footer>
+</body>
+</html>

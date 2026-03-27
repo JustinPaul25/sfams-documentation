@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview • SFAMS Documentation</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="title-wrap">
+                <h1>SFAMS Documentation</h1>
+                <p>School Finance and Academic Management System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">Home</a>
+                <a class="active" href="overview.html">Overview</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="features.html">Features</a>
+                <a href="roles-permissions.html">Roles</a>
+                <a href="ux-checklist.html">UX Checklist</a>
+                <a href="testing.html">Testing</a>
+                <a href="deployment.html">Deployment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Project Summary</h2>
+            <p>SFAMS is a centralized system for school operations, covering admissions/enrollment, academic records, financial management, and role-based portals for admins and students.</p>
+            <div class="pill-row">
+                <span class="pill">Laravel 13</span>
+                <span class="pill">Filament v5</span>
+                <span class="pill">Inertia + Vue 3</span>
+                <span class="pill">Pest</span>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Primary Goals</h2>
+            <ul class="list">
+                <li>Digitize end-to-end student enrollment workflows.</li>
+                <li>Provide accurate and role-safe access to student, academic, and payment records.</li>
+                <li>Enable admin reporting and exports from day-to-day operations.</li>
+                <li>Provide a student-facing portal for grades, payments, documents, and notifications.</li>
+                <li>Improve operational transparency via activity logs and notification workflows.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Main User Areas</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Audience</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Public Website</td>
+                        <td>Prospective students/guardians</td>
+                        <td>School landing content and online enrollment form.</td>
+                    </tr>
+                    <tr>
+                        <td>Admin Panel (/admin)</td>
+                        <td>Administrator, staff, branch manager</td>
+                        <td>Manage master data, students, applications, grades, and payments.</td>
+                    </tr>
+                    <tr>
+                        <td>Student Portal (/portal)</td>
+                        <td>Student users</td>
+                        <td>Access profile, grades, payments, documents, report cards, notifications.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Documentation Map</h2>
+            <ul class="list">
+                <li><a href="architecture.html">Architecture</a> for system structure and key layers.</li>
+                <li><a href="features.html">Features</a> for user-facing capabilities by domain.</li>
+                <li><a href="roles-permissions.html">Roles</a> for access control expectations.</li>
+                <li><a href="ux-checklist.html">UX Checklist</a> for release QA verification.</li>
+                <li><a href="testing.html">Testing</a> for manual and automated testing guidance.</li>
+                <li><a href="deployment.html">Deployment</a> for environment and release process notes.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        SFAMS Documentation Website • Overview
+    </footer>
+</body>
+</html>

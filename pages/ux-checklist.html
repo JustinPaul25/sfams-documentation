@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UX Checklist • SFAMS Documentation</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="title-wrap">
+                <h1>SFAMS Documentation</h1>
+                <p>School Finance and Academic Management System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">Home</a>
+                <a href="overview.html">Overview</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="features.html">Features</a>
+                <a href="roles-permissions.html">Roles</a>
+                <a class="active" href="ux-checklist.html">UX Checklist</a>
+                <a href="testing.html">Testing</a>
+                <a href="deployment.html">Deployment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>UX + Functionality Release Checklist</h2>
+            <p>Use this page for sprint QA and release sign-off. For the full master list, also reference <code>docs/ux-functionality-checklist.md</code>.</p>
+        </section>
+
+        <section class="section">
+            <h2>Public and Enrollment</h2>
+            <ul class="checklist">
+                <li>Home page and key calls-to-action load and route correctly.</li>
+                <li>Online enrollment form validates and submits successfully.</li>
+                <li>Enrollment document uploads work with validation feedback.</li>
+                <li>Throttled routes enforce limits without breaking normal users.</li>
+                <li>Thank-you page access requires a valid submission/session path.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Authentication and Routing Guards</h2>
+            <ul class="checklist">
+                <li>Allowed roles can access admin panel.</li>
+                <li>Student role cannot access admin panel.</li>
+                <li>Portal login only allows student users.</li>
+                <li>Portal routes are protected and unauthorized access redirects safely.</li>
+                <li>Logout flow terminates session and redirects correctly.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Admin Operations</h2>
+            <ul class="checklist">
+                <li>Dashboard widgets load and display expected scoped totals.</li>
+                <li>Students CRUD and relation managers work.</li>
+                <li>Enrollment applications approve/reject actions work with proper notes/notifications.</li>
+                <li>Grades management and import actions work end-to-end.</li>
+                <li>Payments recording and receipt generation are accurate.</li>
+                <li>Report hub exports and bulk report-card actions complete successfully.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Student Portal</h2>
+            <ul class="checklist">
+                <li>Dashboard cards show accurate student-specific data.</li>
+                <li>Profile updates save and validate properly.</li>
+                <li>Grades and payments pages show only owned data.</li>
+                <li>Document uploads and statuses are visible and consistent.</li>
+                <li>Notifications list, mark-read, and counts are correct.</li>
+                <li>Report card and payment receipt downloads are secure and available when expected.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Security, Scope, and Audit</h2>
+            <ul class="checklist">
+                <li>Branch managers cannot view or edit cross-branch data.</li>
+                <li>Permission-gated resources remain inaccessible to unauthorized users.</li>
+                <li>Media endpoints reject unauthorized access.</li>
+                <li>Activity logs are visible to authorized users and remain read-only.</li>
+                <li>Validation and error messages are clear and consistent across forms.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Release Sign-off Table</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Area</th>
+                        <th>Owner</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Public + Enrollment</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Admin Workflows</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Student Portal</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Security + Scope</td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        SFAMS Documentation Website • UX + Functionality Checklist
+    </footer>
+</body>
+</html>

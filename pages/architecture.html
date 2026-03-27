@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture • SFAMS Documentation</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="title-wrap">
+                <h1>SFAMS Documentation</h1>
+                <p>School Finance and Academic Management System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">Home</a>
+                <a href="overview.html">Overview</a>
+                <a class="active" href="architecture.html">Architecture</a>
+                <a href="features.html">Features</a>
+                <a href="roles-permissions.html">Roles</a>
+                <a href="ux-checklist.html">UX Checklist</a>
+                <a href="testing.html">Testing</a>
+                <a href="deployment.html">Deployment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Technology Stack</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Layer</th>
+                        <th>Technology</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Backend</td>
+                        <td>Laravel 13 / PHP 8.4</td>
+                        <td>Core business logic, routing, services, jobs, events.</td>
+                    </tr>
+                    <tr>
+                        <td>Admin UI</td>
+                        <td>Filament v5</td>
+                        <td>Admin resources, pages, widgets, actions, role-based navigation.</td>
+                    </tr>
+                    <tr>
+                        <td>Student/Public UI</td>
+                        <td>Inertia.js + Vue 3 + TypeScript</td>
+                        <td>Portal pages and public enrollment experience.</td>
+                    </tr>
+                    <tr>
+                        <td>Styling</td>
+                        <td>Tailwind CSS</td>
+                        <td>Component and page styling for frontend pages.</td>
+                    </tr>
+                    <tr>
+                        <td>Authorization</td>
+                        <td>Spatie Permission</td>
+                        <td>Roles and permissions for panel and feature access.</td>
+                    </tr>
+                    <tr>
+                        <td>Audit</td>
+                        <td>Spatie Activitylog</td>
+                        <td>Track critical model and action activities.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Application Zones</h2>
+            <h3>1. Public Zone</h3>
+            <ul class="list">
+                <li>Landing page route (`/`).</li>
+                <li>Online enrollment route set (`/online-enrollment`, uploads, thank-you).</li>
+                <li>Media delivery endpoint for file access.</li>
+            </ul>
+
+            <h3>2. Admin Zone</h3>
+            <ul class="list">
+                <li>Filament panel at `/admin` with grouped navigation and widgets.</li>
+                <li>Resources for students, enrollment applications, academics, payments, and settings.</li>
+                <li>Report hub and export actions.</li>
+            </ul>
+
+            <h3>3. Student Portal Zone</h3>
+            <ul class="list">
+                <li>Portal auth routes (`/portal/login`, logout).</li>
+                <li>Role-protected routes (`auth + role:student`).</li>
+                <li>Pages for dashboard, profile, grades, payments, documents, notifications.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Key Data and Service Flows</h2>
+            <ul class="list">
+                <li><strong>Enrollment flow:</strong> Public submission creates applicant/student records and transitions through admin approval/rejection actions.</li>
+                <li><strong>Payment flow:</strong> Admin payment entry updates student account balances and supports receipt/reporting workflows.</li>
+                <li><strong>Academic flow:</strong> Grades are managed manually and via import jobs, then consumed by report-card generation.</li>
+                <li><strong>Settings flow:</strong> School-wide settings are updated in admin and reflected in portal/public views.</li>
+                <li><strong>Audit flow:</strong> Activity logs and notifications surface operational traceability.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Scoping and Security Controls</h2>
+            <ul class="list">
+                <li>Role-based panel access using `canAccessPanel()` and policy checks.</li>
+                <li>Branch-aware data filtering for branch manager users in scoped resources.</li>
+                <li>Throttling on critical public/auth routes to reduce abuse.</li>
+                <li>Media endpoint enforces authorization/signature checks.</li>
+                <li>Portal route group is restricted to authenticated students only.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        SFAMS Documentation Website • Architecture
+    </footer>
+</body>
+</html>

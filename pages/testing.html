@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testing • SFAMS Documentation</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="title-wrap">
+                <h1>SFAMS Documentation</h1>
+                <p>School Finance and Academic Management System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">Home</a>
+                <a href="overview.html">Overview</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="features.html">Features</a>
+                <a href="roles-permissions.html">Roles</a>
+                <a href="ux-checklist.html">UX Checklist</a>
+                <a class="active" href="testing.html">Testing</a>
+                <a href="deployment.html">Deployment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Testing Strategy</h2>
+            <ul class="list">
+                <li>Use targeted feature tests for core workflows (enrollment, payments, portal access).</li>
+                <li>Run the minimum test subset needed per change to maintain speed and confidence.</li>
+                <li>Pair automated tests with release checklist validation for user-facing behavior.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Core Test Commands</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>php artisan test --compact</code></td>
+                        <td>Run all tests in compact output mode.</td>
+                    </tr>
+                    <tr>
+                        <td><code>php artisan test --compact --filter=Name</code></td>
+                        <td>Run filtered tests by method/class name.</td>
+                    </tr>
+                    <tr>
+                        <td><code>vendor/bin/pest</code></td>
+                        <td>Run Pest directly.</td>
+                    </tr>
+                    <tr>
+                        <td><code>vendor/bin/pint --dirty --format agent</code></td>
+                        <td>Format touched PHP files before final review.</td>
+                    </tr>
+                    <tr>
+                        <td><code>php artisan route:list</code></td>
+                        <td>Confirm expected routes exist and are named correctly.</td>
+                    </tr>
+                    <tr>
+                        <td><code>php artisan optimize:clear</code></td>
+                        <td>Clear stale caches during troubleshooting.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Manual Test Scenarios</h2>
+            <h3>Authentication</h3>
+            <ul class="checklist">
+                <li>Admin and staff can log into `/admin`.</li>
+                <li>Student cannot access `/admin`.</li>
+                <li>Student can log in through `/portal/login` and access portal routes.</li>
+            </ul>
+
+            <h3>Enrollment</h3>
+            <ul class="checklist">
+                <li>Online application submission creates expected records.</li>
+                <li>Admin approval creates enrollment/account side effects.</li>
+                <li>Admin rejection records notes and updates status.</li>
+            </ul>
+
+            <h3>Finance</h3>
+            <ul class="checklist">
+                <li>Payment entry updates account balance correctly.</li>
+                <li>Receipt generation returns valid PDF.</li>
+                <li>Payments export file downloads with expected columns.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Troubleshooting Notes</h2>
+            <ul class="list">
+                <li>If UI changes are missing, run frontend build/dev commands and clear caches.</li>
+                <li>If access checks fail unexpectedly, verify role assignments and policy methods.</li>
+                <li>If uploads or downloads fail, check storage config and media route authorization.</li>
+                <li>Inspect <code>storage/logs/laravel.log</code> for runtime exceptions.</li>
+            </ul>
+            <div class="note">Reference source: <code>docs/TESTING.md</code> for additional command snippets.</div>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        SFAMS Documentation Website • Testing
+    </footer>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment • SFAMS Documentation</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <div class="title-wrap">
+                <h1>SFAMS Documentation</h1>
+                <p>School Finance and Academic Management System</p>
+            </div>
+            <nav class="top-nav">
+                <a href="../index.html">Home</a>
+                <a href="overview.html">Overview</a>
+                <a href="architecture.html">Architecture</a>
+                <a href="features.html">Features</a>
+                <a href="roles-permissions.html">Roles</a>
+                <a href="ux-checklist.html">UX Checklist</a>
+                <a href="testing.html">Testing</a>
+                <a class="active" href="deployment.html">Deployment</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="section">
+            <h2>Deployment Checklist</h2>
+            <ul class="checklist">
+                <li>Environment variables are set for app, database, queue, mail, and storage integrations.</li>
+                <li>`APP_ENV=production` and `APP_DEBUG=false` are configured in production.</li>
+                <li>Queue worker/supervisor setup is active for job processing.</li>
+                <li>Scheduler is configured and running on the server.</li>
+                <li>Build artifacts and caches are generated during deployment.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <h2>Typical Release Commands</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Step</th>
+                        <th>Command</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Install PHP dependencies</td>
+                        <td><code>composer install --no-dev --optimize-autoloader</code></td>
+                    </tr>
+                    <tr>
+                        <td>Run migrations</td>
+                        <td><code>php artisan migrate --force</code></td>
+                    </tr>
+                    <tr>
+                        <td>Build frontend</td>
+                        <td><code>npm ci && npm run build</code></td>
+                    </tr>
+                    <tr>
+                        <td>Cache optimization</td>
+                        <td><code>php artisan config:cache && php artisan route:cache && php artisan view:cache</code></td>
+                    </tr>
+                    <tr>
+                        <td>Restart workers (if needed)</td>
+                        <td><code>php artisan queue:restart</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section class="section">
+            <h2>Post-Deploy Verification</h2>
+            <ol class="list">
+                <li>Check landing page and admin login page load correctly.</li>
+                <li>Verify one admin and one student authentication flow.</li>
+                <li>Run one enrollment, one payment, and one portal read flow as smoke checks.</li>
+                <li>Confirm job queue is processing new entries.</li>
+                <li>Confirm scheduled tasks appear in expected logs/monitoring tools.</li>
+            </ol>
+        </section>
+
+        <section class="section">
+            <h2>Rollback and Incident Notes</h2>
+            <ul class="list">
+                <li>Use tagged releases and database backup strategy before applying migrations.</li>
+                <li>Keep prior build artifacts available to speed rollback if required.</li>
+                <li>Document incidents with timestamp, impact, mitigation, and root cause.</li>
+                <li>After rollback, rerun smoke checks before reopening user access.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="site-footer container">
+        SFAMS Documentation Website • Deployment
+    </footer>
+</body>
+</html>
